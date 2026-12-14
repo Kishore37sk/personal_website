@@ -767,6 +767,7 @@ html:not(.js) .step-num { color: #fff; background: var(--accent); }
 .p-gym     .proj-stage { --stage-a: #ffe4dc; --stage-b: #e7e5ea; }
 .p-tamil   .proj-stage { --stage-a: #dcf3e6; --stage-b: #e6eef9; }
 .p-bike    .proj-stage { --stage-a: #e1e3fb; --stage-b: #dbeafe; }
+.p-knotera .proj-stage { --stage-a: #fce7ef; --stage-b: #eee0f2; }
 
 .proj-window {
   width: 100%; border-radius: 12px; overflow: hidden; background: #fff;
@@ -804,6 +805,25 @@ html:not(.js) .step-num { color: #fff; background: var(--accent); }
 }
 .proj-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 19px; }
 .project:hover .proj-phone { transform: translateY(-10px) rotate(-1.5deg); }
+/* mirrored featured case: stage on the right, phone on the left */
+.project--featured.project--flip { grid-template-columns: 1fr 1.08fr; }
+.project--flip .proj-stage { order: 2; place-items: center end; }
+.project--flip .proj-phone { right: auto; left: 5%; }
+.project--flip:hover .proj-phone { transform: translateY(-10px) rotate(1.5deg); }
+.project--flip .stage-go { left: auto; right: 14px; }
+.project--flip .stage-chip { left: auto; right: 14px; }
+/* small gallery of extra screens (e.g. an admin portal) */
+.proj-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 18px; }
+.proj-shots li { min-width: 0; }
+.proj-shots a { display: block; border-radius: 10px; }
+.proj-shots img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+  border-radius: 10px; background: #f3f4f6;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, .08), 0 12px 22px -16px rgba(15, 23, 42, .55);
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+}
+.proj-shots a:hover img { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--accent-line), 0 16px 26px -16px rgba(15, 23, 42, .6); }
+.shot-cap { display: block; margin-top: 7px; font: 500 .68rem/1.35 var(--mono); color: var(--muted); }
 .proj-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--fallback, linear-gradient(135deg, #0f172a, #1e293b)); }
 .proj-screen img {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%;
@@ -1086,6 +1106,8 @@ html:not(.js) .step-num { color: #fff; background: var(--accent); }
   .project--featured .proj-stage, .project--wide .proj-stage { padding-top: 58px; }
   .project-grid > .project:not(.project--wide) .proj-info { padding: 22px 20px 24px; }
   .project--wide .proj-stage { order: 0; }
+  .project--featured.project--flip { grid-template-columns: 1fr; }
+  .project--flip .proj-stage { order: 0; }
 
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .contact-card { grid-template-columns: 1fr; }
@@ -1134,7 +1156,7 @@ html:not(.js) .step-num { color: #fff; background: var(--accent); }
 
 /* hover-only niceties shouldn't fire on touch taps */
 @media (hover: none) {
-  .project:hover .proj-window, .project:hover .proj-phone, .tile:hover, .clink:hover { transform: none; }
+  .project:hover .proj-window, .project:hover .proj-phone, .project--flip:hover .proj-phone, .proj-shots a:hover img, .tile:hover, .clink:hover { transform: none; }
   .project:hover .proj-screen img { object-position: 50% 0%; }
   .stage-go { opacity: 1; translate: 0 0; }
 }
